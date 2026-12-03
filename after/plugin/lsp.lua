@@ -20,15 +20,15 @@ cmp.setup({
 })
 
 vim.diagnostic.config({
-  virtual_text = true,   -- show message inline
-    signs = true,          -- gutter signs
-    underline = true,      -- underline problem code
-    update_in_insert = false,
-    severity_sort = true,
-    float = {
-      border = "rounded",
-      source = "always",
-    },
+  virtual_text = true,
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+  float = {
+    border = "rounded",
+    source = true,
+  },
 })
 
 vim.api.nvim_create_autocmd("CursorHold", {
@@ -37,31 +37,40 @@ vim.api.nvim_create_autocmd("CursorHold", {
       focusable = false,
       close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
       border = "rounded",
-      source = "always",
+      source = true,
       prefix = "",
     })
   end,
 })
 
-vim.lsp.config('pyright', {
-  capabilities = capabilities,
-})
-vim.lsp.enable('pyright')
+-- Navigation keymaps mirror ~/.ideavimrc and are set only in buffers with a language server.
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local builtin = require('telescope.builtin')
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    local function map(lhs, rhs, desc)
+      vim.keymap.set('n', lhs, rhs, { buffer = args.buf, silent = true, desc = desc })
+    end
 
-vim.lsp.config('clangd', {
-  capabilities = capabilities,
-  cmd = { '/lib/llvm-18/bin/clangd', '--background-index', '--clang-tidy' },
-  init_options = {
-    fallbackFlags = { '-std=c++17' },
-  },
-})
-vim.lsp.enable('clangd')
+    map('gd', vim.lsp.buf.definition, 'Go to definition')
+    map('gi', builtin.lsp_implementations, 'Go to implementation')
+    map('gD', builtin.lsp_implementations, 'Go to implementation')
+    map('gr', builtin.lsp_references, 'Find usages')
+    map('gy', builtin.lsp_type_definitions, 'Go to type definition')
+    map('K', vim.lsp.buf.hover, 'Hover docs')
+    map('<leader>h', vim.lsp.buf.hover, 'Hover docs')
+    map('<leader>fs', builtin.lsp_document_symbols, 'File structure')
+    map('<leader>fS', builtin.lsp_dynamic_workspace_symbols, 'Go to symbol/class in project')
+    map('<leader>rn', vim.lsp.buf.rename, 'Rename')
+    map('<leader>ca', vim.lsp.buf.code_action, 'Code action')
 
-vim.lsp.config('tsserver', {
-  cmd = {'typescript-language-server', '--stdio'},
-  filetypes = { 'typescript' },
-  root_dir = vim.fs.root(0, {'package.json', '.git'}),
-  on_attach = on_attach,
-  capabilities = capabilities,
+    if client and client.name == 'jdtls' then
+      map('gs', require('jdtls').super_implementation, 'Go to super method')
+    end
+  end,
 })
-vim.lsp.enable('tsserver')
+
+vim.lsp.config('*', { capabilities = capabilities })
+
+-- jdtls is started by ftplugin/java.lua (nvim-jdtls), not here.
+vim.lsp.enable({ 'lemminx', 'ts_ls', 'cssls', 'html', 'pyright' })

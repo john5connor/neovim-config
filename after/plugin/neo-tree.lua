@@ -1,4 +1,5 @@
 vim.keymap.set('n', '<leader>nt', '<Cmd>Neotree<CR>')
+vim.keymap.set('n', '<leader>e', '<Cmd>Neotree toggle reveal<CR>', { desc = 'Project tree at current file' })
 require("neo-tree").setup({
   close_if_last_window = false, -- Close Neo-tree if it is the last window left in the tab
   popup_border_style = "NC", -- or "" to use 'winborder' on Neovim v0.11+

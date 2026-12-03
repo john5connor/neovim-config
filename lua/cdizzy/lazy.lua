@@ -18,8 +18,11 @@ vim.opt.rtp:prepend(lazypath)
 local plugins = {
   {
     'nvim-telescope/telescope.nvim',
-    tag = '0.1.8',
-    dependencies = { 'nvim-lua/plenary.nvim' },
+    branch = 'master',
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
+    },
   },
 
   {
@@ -33,15 +36,19 @@ local plugins = {
   },
 
   {
+    -- The main branch is a rewrite: no `configs` module, parsers built with the tree-sitter CLI.
     'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    lazy = false,
     build = ':TSUpdate',
   },
 
-  'nvim-treesitter/playground',
   'theprimeagen/harpoon',
   'mbbill/undotree',
   'tpope/vim-fugitive',
-  'williamboman/mason.nvim',
+  { 'mason-org/mason.nvim', opts = {} },
+  { 'mfussenegger/nvim-jdtls', ft = 'java' },
+  'lewis6991/gitsigns.nvim',
 
   {
     "nvim-neo-tree/neo-tree.nvim",
