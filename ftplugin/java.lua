@@ -39,6 +39,18 @@ local settings = {
     maven = { downloadSources = true },
     references = { includeDecompiledSources = true },
     signatureHelp = { enabled = true },
+    completion = {
+      favoriteStaticMembers = {
+        "org.junit.jupiter.api.Assertions.*",
+        "org.assertj.core.api.Assertions.*",
+        "org.mockito.Mockito.*",
+        "org.mockito.ArgumentMatchers.*",
+        "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*",
+        "org.springframework.test.web.servlet.result.MockMvcResultMatchers.*",
+      },
+      filteredTypes = { "com.sun.*", "java.awt.*", "jdk.*", "sun.*" },
+      guessMethodArguments = "insertBestGuessedArguments",
+    },
   },
 }
 

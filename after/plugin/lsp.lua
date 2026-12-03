@@ -1,4 +1,5 @@
 local cmp = require('cmp')
+local luasnip = require('luasnip')
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
 cmp.setup({
@@ -10,13 +11,25 @@ cmp.setup({
   mapping = cmp.mapping.preset.insert({
     ["<C-Space>"] = cmp.mapping.complete(),
     ["<CR>"] = cmp.mapping.confirm({ select = true }),
-    ["<Tab>"] = cmp.mapping.select_next_item(),
-    ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+    -- Tab also jumps between argument placeholders that jdtls inserts with a completed method call.
+    ["<Tab>"] = cmp.mapping(function(fallback)
+      if cmp.visible() then cmp.select_next_item()
+      elseif luasnip.locally_jumpable(1) then luasnip.jump(1)
+      else fallback() end
+    end, { "i", "s" }),
+    ["<S-Tab>"] = cmp.mapping(function(fallback)
+      if cmp.visible() then cmp.select_prev_item()
+      elseif luasnip.locally_jumpable(-1) then luasnip.jump(-1)
+      else fallback() end
+    end, { "i", "s" }),
   }),
-  sources = {
+  sources = cmp.config.sources({
     { name = "nvim_lsp" },
     { name = "luasnip" },
-  },
+    { name = "path" },
+  }, {
+    { name = "buffer" },
+  }),
 })
 
 vim.diagnostic.config({

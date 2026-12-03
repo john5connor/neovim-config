@@ -26,13 +26,22 @@ local plugins = {
   },
 
   {
-    "folke/tokyonight.nvim",
-    name = "tokyonight",
+    "loctvl842/monokai-pro.nvim",
     lazy = false,
     priority = 1000,
-    config = function()
-      vim.cmd([[colorscheme tokyonight]])
-    end,
+    opts = {
+      filter = "machine",
+      styles = {
+        comment = { italic = true },
+        keyword = { italic = false },
+        type = { italic = false },
+        storageclass = { italic = false },
+        structure = { italic = false },
+        parameter = { italic = true },
+        annotation = { italic = false },
+        tag_attribute = { italic = true },
+      },
+    },
   },
 
   {
@@ -71,6 +80,8 @@ local plugins = {
       'hrsh7th/cmp-nvim-lsp',
       'L3MON4D3/LuaSnip',
       'saadparwaiz1/cmp_luasnip',
+      'hrsh7th/cmp-buffer',
+      'hrsh7th/cmp-path',
     },
   },
 }

@@ -4,6 +4,8 @@ local builtin = require('telescope.builtin')
 telescope.setup({
   defaults = {
     file_ignore_patterns = { "^target/", "/target/", "node_modules/", "%.git/" },
+    path_display = { "filename_first" },
+    layout_config = { horizontal = { preview_width = 0.45 } },
   },
 })
 pcall(telescope.load_extension, 'fzf')
