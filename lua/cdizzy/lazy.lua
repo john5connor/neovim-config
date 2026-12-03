@@ -41,6 +41,7 @@ local plugins = {
   'theprimeagen/harpoon',
   'mbbill/undotree',
   'tpope/vim-fugitive',
+  'williamboman/mason.nvim',
 
   {
     "nvim-neo-tree/neo-tree.nvim",
