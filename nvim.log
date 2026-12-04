@@ -1,0 +1,2 @@
+WRN 2026-12-03T22:05:59.890 ?.28301    server_start:197: Failed to start server: operation not permitted: /var/folders/5n/85y3wwmd4jv7m81bny0hz7yc0000gn/T/nvim.johnmccarty/DzoFhl/nvim.28301.0
+WRN 2026-12-03T22:06:02.734 ?.28303    server_start:197: Failed to start server: operation not permitted: /var/folders/5n/85y3wwmd4jv7m81bny0hz7yc0000gn/T/nvim.johnmccarty/WJLl9G/nvim.28303.0

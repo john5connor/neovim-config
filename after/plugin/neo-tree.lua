@@ -1,5 +1,12 @@
 vim.keymap.set('n', '<leader>nt', '<Cmd>Neotree<CR>')
 vim.keymap.set('n', '<leader>e', '<Cmd>Neotree toggle reveal<CR>', { desc = 'Project tree at current file' })
+vim.keymap.set('n', '<leader>nf', function()
+  if vim.bo.filetype == 'neo-tree' then
+    vim.cmd('wincmd p')
+  else
+    vim.cmd('Neotree focus')
+  end
+end, { desc = 'Switch focus between Neo-tree and the previous window' })
 require("neo-tree").setup({
   close_if_last_window = false, -- Close Neo-tree if it is the last window left in the tab
   popup_border_style = "NC", -- or "" to use 'winborder' on Neovim v0.11+
